@@ -1,4 +1,4 @@
--- REVIEW ONLY. Do not run until the owner approves the shared-project changes.
+-- Initial migration applied after explicit owner approval. Do not rerun on the live project.
 -- Existing production tables, balances, gift functions, triggers and RLS stay in place.
 -- This adds an independently gated test economy. No test email addresses belong in git.
 begin;
@@ -223,5 +223,5 @@ create policy beta_v03_delete_guard on storage.objects as restrictive for delete
 commit;
 -- ACTIVATE only with explicit owner approval, in a separate transaction:
 -- 1. Disable global temporary bonus (never alter existing balances): update star_glow_private.welcome_settings set enabled=false where singleton;
--- 2. Insert only owner-approved NEW account emails into beta_v03_invites (outside public source).
+-- 2. Insert only owner-approved accounts into beta_v03_invites (outside public source; existing accounts require the follow-up migration).
 -- 3. Confirm the exact permitted callback with the owner, then set auth_redirect_verified=true, approved daily_rule and enabled=true in beta_v03_config.

@@ -30,3 +30,14 @@ test('confirmed gift prices, reward tiers and both welcome credits retained',()=
  assert.match(sql,/bp:=10\+floor\(random\(\)\*4981\)/);assert.match(sql,/bp:=10000\+floor\(random\(\)\*5001\)/);
  assert.match(sql,/gold_coins=gold_coins\+50/);
 });
+
+test('approved enrollment and symmetric integer Charm ledger migration',()=>{
+ const followup=readFileSync('supabase/beta-v03-authorized-enrollment-charms.sql','utf8');
+ assert.match(followup,/i\.existing_user_id=s/);
+ assert.match(followup,/case when legacy then 0 else 10000000 end/);
+ assert.match(followup,/charm_score:=g\.coin_price\/charm_rate/);
+ assert.match(followup,/stars=stars-g\.coin_price,charms=charms\+charm_score/);
+ assert.match(followup,/stars=stars\+reward,charms=charms\+charm_score/);
+ assert.match(followup,/sender_charms,recipient_charms/);
+ assert.match(readFileSync('app-config.js','utf8'),/redirectVerified:true/);
+});

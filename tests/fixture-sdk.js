@@ -7,7 +7,7 @@
  let callback;
  const result=data=>({data,error:null});const fail=(message,code='P0001')=>({data:null,error:{message,code}});
  const emit=(event,session)=>{f.session=session;callback?.(event,session);};
- f.receive=()=>{f.history.unshift({id:crypto.randomUUID(),sender_id:recipient.id,recipient_id:user.id,gift_id:'nebula-burst',gift_name:'Nebula Burst',sender_name:recipient.display_name,recipient_name:f.profile.display_name,coins_spent:50000,coins_rewarded:2000,currency:'stars',created_at:new Date().toISOString()});};
+ f.receive=()=>{f.wallet.stars+=2000;f.wallet.charms+=10000;f.history.unshift({id:crypto.randomUUID(),sender_id:recipient.id,recipient_id:user.id,gift_id:'nebula-burst',gift_name:'Nebula Burst',sender_name:recipient.display_name,recipient_name:f.profile.display_name,coins_spent:50000,coins_rewarded:2000,sender_charms:10000,recipient_charms:10000,currency:'stars',created_at:new Date().toISOString()});};
  f.recover=()=>emit('PASSWORD_RECOVERY',{user});
  const auth={
  onAuthStateChange(fn){callback=fn;setTimeout(()=>fn('INITIAL_SESSION',f.session),0);return {data:{subscription:{unsubscribe(){}}}};},
@@ -31,8 +31,8 @@
    case 'beta_v03_send': {
      if(f.failSend)return fail('Insufficient balance');
      const match=f.history.find(x=>x.request_id===args.p_request);if(match)return result(match);
-     const g=catalog.find(x=>x.id===args.p_gift);f.wallet.stars-=g.coin_price;
-     const row={id:crypto.randomUUID(),request_id:args.p_request,sender_id:user.id,recipient_id:recipient.id,gift_id:g.id,gift_name:g.name,sender_name:f.profile.display_name,recipient_name:recipient.display_name,coins_spent:g.coin_price,coins_rewarded:100,currency:'stars',created_at:new Date().toISOString()};f.history.unshift(row);return result(row);
+     const g=catalog.find(x=>x.id===args.p_gift);f.wallet.stars-=g.coin_price;f.wallet.charms+=g.coin_price/5;
+     const row={id:crypto.randomUUID(),request_id:args.p_request,sender_id:user.id,recipient_id:recipient.id,gift_id:g.id,gift_name:g.name,sender_name:f.profile.display_name,recipient_name:recipient.display_name,coins_spent:g.coin_price,coins_rewarded:100,sender_charms:g.coin_price/5,recipient_charms:g.coin_price/5,currency:'stars',created_at:new Date().toISOString()};f.history.unshift(row);return result(row);
    }
    default:return fail('not implemented');
   }},

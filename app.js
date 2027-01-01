@@ -244,7 +244,7 @@
     for(const row of rows){
       const outgoing=row.sender_id===activeUser;
       const li=item(outgoing?sent:received,row.gift_name,
-        (outgoing?'To '+row.recipient_name:'From '+row.sender_name)+' · '+fmt(row.coins_spent)+' Star Coins · Receiver reward '+fmt(row.coins_rewarded)+' · '+date(row.created_at),thumb(row.gift_id,row.gift_name));
+        (outgoing?'To '+row.recipient_name:'From '+row.sender_name)+' · '+fmt(row.coins_spent)+' Star Coins · Receiver reward '+fmt(row.coins_rewarded)+' · +'+fmt(outgoing?row.sender_charms:row.recipient_charms)+' Charms · '+date(row.created_at),thumb(row.gift_id,row.gift_name));
       const replay=document.createElement('button');replay.textContent='Replay';replay.className='quiet';replay.addEventListener('click',()=>playGift(row,true));li.append(replay);
     }
     for(const w of wall)item(wallEl,w.gift_name+' × '+fmt(w.quantity),'From '+w.sender_name+' · '+fmt(w.gift_value)+' Star Coins total · '+date(w.last_received),thumb(w.gift_id,w.gift_name));
@@ -318,7 +318,7 @@
       const row=await rpc('send',{p_number:p.recipient.user_number,p_gift:p.gift.id,p_request:p.request});
       if(!isCurrent(id,ticket)||!betaMember)return;
       if(!row||row.request_id!==p.request||row.sender_id!==id)throw Error('Transaction not confirmed');
-      sessionStorage.removeItem(pendingKey);pendingGift=null;el('confirm-gift').close();msg('gift-status','Gift sent successfully. Receiver reward: '+fmt(row.coins_rewarded)+' Star Coins.');
+      sessionStorage.removeItem(pendingKey);pendingGift=null;el('confirm-gift').close();msg('gift-status','Gift sent successfully. Receiver reward: '+fmt(row.coins_rewarded)+' Star Coins. You earned '+fmt(row.sender_charms)+' Charms.');
       if(!seen.has(row.id)){seen.add(row.id);playGift(row);}
       await refresh();
     }catch(error){if(isCurrent(id,ticket)){

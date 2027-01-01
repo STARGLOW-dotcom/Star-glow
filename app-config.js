@@ -1,1 +1,1 @@
-window.STAR_GLOW_CONFIG = Object.freeze({url:'https://xaxwrdfpxwhbrbajpjyj.supabase.co',key:'sb_publishable_Eak3Hnm4w9_TDFezIA9u6g_uIVm5nEa',redirectVerified:false,preview:'https://star-glow-git-beta-v03-starglow.vercel.app/'});
+window.STAR_GLOW_CONFIG = Object.freeze({url:'https://xaxwrdfpxwhbrbajpjyj.supabase.co',key:'sb_publishable_Eak3Hnm4w9_TDFezIA9u6g_uIVm5nEa',redirectVerified:true,preview:'https://star-glow-git-beta-v03-starglow.vercel.app/'});
