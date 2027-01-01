@@ -14,7 +14,7 @@ function fixture(ready=true){
  w.HTMLMediaElement.prototype.play=async function(){};
  w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
  w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
- w.eval(read('app-config.js'));w.eval(read('tests/fixture-sdk.js'));w.__fixture.ready=ready;w.eval(read('app.js'));
+ w.eval(read('app-config.js'));w.STAR_GLOW_CONFIG=Object.freeze({...w.STAR_GLOW_CONFIG,redirectVerified:true});w.eval(read('tests/fixture-sdk.js'));w.__fixture.ready=ready;w.eval(read('app.js'));
  return {w,el,f:w.__fixture,click:id=>el(id).click(),submit:id=>el(id).dispatchEvent(new w.Event('submit',{cancelable:true,bubbles:true})),close:()=>w.close()};
 }
 test('no backend: protected view is hidden, signup/OAuth locked, existing login remains available',async()=>{
@@ -61,4 +61,14 @@ test('active fixture: account, rewards, profile, two gifts, rejected gift, repla
   f.recover();await until(()=>!el('recovery').hidden,'password recovery');
   el('new-password').value='fixture-password-new';submit('recovery-form');await until(()=>el('auth-status').textContent.includes('Password updated'),'password update');
  }finally{close();}
+});
+
+test('redirect guard: existing account login stays enabled when callbacks are not approved', async()=>{
+ const dom=new JSDOM(read('index.html'),{url:origin,runScripts:'outside-only'});
+ const w=dom.window,d=w.document;w.HTMLMediaElement.prototype.pause=function(){};w.HTMLMediaElement.prototype.load=function(){};
+ w.eval(read('app-config.js'));w.eval(read('tests/fixture-sdk.js'));w.eval(read('app.js'));
+ try{await until(()=>!d.getElementById('login').disabled,'existing login');
+ for(const id of ['google','signup','forgot'])assert.ok(d.getElementById(id).disabled);
+ assert.match(d.getElementById('auth-status').textContent,/redirect URL is authorized/);
+ }finally{w.close();}
 });

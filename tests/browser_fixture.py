@@ -25,7 +25,9 @@ def setup_route(route):
             html=re.sub(r'<script src="https://cdn\.jsdelivr\.net/[^<]+</script>','<script src="fixture-sdk.js"></script>',html)
             route.fulfill(status=200,body=html,content_type='text/html')
         elif path=='/fixture-sdk.js': route.fulfill(path=str(ROOT/'tests/fixture-sdk.js'),content_type='application/javascript')
-        elif path in ('/app.js','/app-config.js','/style.css'):
+        elif path == '/app-config.js':
+            route.fulfill(status=200,body=(DIST/'app-config.js').read_text().replace('redirectVerified:false','redirectVerified:true'),content_type='application/javascript')
+        elif path in ('/app.js','/style.css'):
             route.fulfill(path=str(DIST/path.lstrip('/')),content_type='text/css' if path.endswith('css') else 'application/javascript')
         else: route.fulfill(status=404)
     elif u.startswith(SUPABASE+'/storage/v1/object/sign/'):

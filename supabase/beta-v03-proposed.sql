@@ -5,6 +5,7 @@ begin;
 create table star_glow_private.beta_v03_config (
   singleton boolean primary key default true check(singleton),
   enabled boolean not null default false,
+  auth_redirect_verified boolean not null default false,
   daily_rule text not null default 'ist_midnight' check(daily_rule in ('ist_midnight','utc_midnight','rolling_24h'))
 );
 insert into star_glow_private.beta_v03_config(singleton) values(true);
@@ -73,7 +74,7 @@ alter table star_glow_private.beta_v03_daily enable row level security;
 revoke all on star_glow_private.beta_v03_config,star_glow_private.beta_v03_invites,star_glow_private.beta_v03_members,star_glow_private.beta_v03_catalog,star_glow_private.beta_v03_gifts,star_glow_private.beta_v03_ledger,star_glow_private.beta_v03_daily from public,anon,authenticated;
 
 create function star_glow_private.beta_v03_ready() returns boolean language sql stable security definer set search_path='' as $$
- select exists(select 1 from star_glow_private.beta_v03_config where singleton and enabled and daily_rule is not null)
+ select exists(select 1 from star_glow_private.beta_v03_config where singleton and enabled and auth_redirect_verified and daily_rule is not null)
  and exists(select 1 from star_glow_private.welcome_settings where singleton and not enabled)
  and exists(select 1 from star_glow_private.beta_v03_invites where enabled)
 $$;
@@ -223,4 +224,4 @@ commit;
 -- ACTIVATE only with explicit owner approval, in a separate transaction:
 -- 1. Disable global temporary bonus (never alter existing balances): update star_glow_private.welcome_settings set enabled=false where singleton;
 -- 2. Insert only owner-approved NEW account emails into beta_v03_invites (outside public source).
--- 3. Set approved daily_rule and enabled=true in beta_v03_config.
+-- 3. Confirm the exact permitted callback with the owner, then set auth_redirect_verified=true, approved daily_rule and enabled=true in beta_v03_config.

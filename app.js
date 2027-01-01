@@ -11,6 +11,7 @@
   if (!config) { msg('auth-status','Application configuration unavailable.'); return; }
   const canonical = location.origin === new URL(config.preview).origin;
   const callbackURL = config.preview;
+  const redirectVerified = config.redirectVerified === true;
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
   const callbackError = query.has('error') || fragment.has('error');
@@ -25,8 +26,8 @@
   const isCurrent = (id, ticket) => activeUser === id && generation === ticket;
   function permissions() {
     el('login').disabled = busy || !authReady;
-    el('forgot').disabled = busy || !authReady || !canonical;
-    ['google','signup'].forEach(id => { el(id).disabled = busy || !authReady || !betaReady || !canonical; });
+    el('forgot').disabled = busy || !authReady || !canonical || !redirectVerified;
+    ['google','signup'].forEach(id => { el(id).disabled = busy || !authReady || !betaReady || !canonical || !redirectVerified; });
   }
   function setBusy(on) { busy = on; permissions(); }
   if (!window.supabase || !config) { msg('auth-status','Secure authentication library failed to load. Refresh to try again.'); return; }
@@ -119,6 +120,7 @@
       if(ticket!==generation)return;
       if(callbackError||callbackCode){msg('auth-status','Sign-in callback failed. Use the Beta v0.3 preview and check Supabase redirect authorization.');history.replaceState(null,'',location.pathname);}
       else if(!canonical)msg('auth-status','For Google sign-in, registration and password recovery, open the official Beta v0.3 preview.');
+      else if(!redirectVerified)msg('auth-status','Existing accounts can sign in. Google, registration and recovery are locked until the Beta v0.3 redirect URL is authorized.');
       else if(!betaReady)msg('auth-status','Existing accounts can sign in. New registration and Google sign-in are locked until the isolated beta backend is activated.');
       else msg('auth-status','Sign in with your authorized beta account.');
       return;
@@ -149,8 +151,8 @@
   db.auth.onAuthStateChange((event,session)=>{authEvent++;queueSession(session,event);});
   async function authAction(action) {
     if(busy||!authReady)return;
-    if(['google','signup'].includes(action)&&(!betaReady||!canonical))return;
-    if(action==='forgot'&&!canonical)return;
+    if(['google','signup'].includes(action)&&(!betaReady||!canonical||!redirectVerified))return;
+    if(action==='forgot'&&(!canonical||!redirectVerified))return;
     setBusy(true);msg('auth-status','Connecting securely…');
     try {
       if(['google','signup'].includes(action)&&!await readiness()){msg('auth-status','New beta registration is locked until the isolated backend is active.');return;}
