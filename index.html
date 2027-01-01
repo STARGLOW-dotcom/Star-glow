@@ -1,338 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://cdn.jsdelivr.net 'sha256-XP4lm3/eWgRLpeTGxCiwZhS1na3mDdZ27MF42ha7j0I='; style-src 'unsafe-inline'; connect-src https://xaxwrdfpxwhbrbajpjyj.supabase.co wss://xaxwrdfpxwhbrbajpjyj.supabase.co; img-src 'self' data:; media-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Star Glow | Beta 0.3 Preview</title><style>body{background:radial-gradient(ellipse at top,#40266e,#100b24);color:white;font:16px system-ui;max-width:780px;margin:auto;padding:24px;min-height:100vh}h1,h2{color:#ffd477}section{background:#ffffff12;border:1px solid #ffffff30;border-radius:20px;padding:20px;margin:15px 0}button,input,select{background:#30204f;color:white;border:1px solid #a78bdb;border-radius:12px;padding:12px;margin:4px;font:inherit}button{cursor:pointer}#giftfx{position:fixed;inset:0;pointer-events:none;display:grid;place-items:center;z-index:10;overflow:hidden}.giftburst{font-size:clamp(70px,18vw,160px);filter:drop-shadow(0 0 30px gold);animation:burst 1.4s both}.premium{animation:galaxy 2.4s both;text-shadow:0 0 50px #b89aff}@keyframes burst{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(1.2)}100%{opacity:0;transform:translateY(-30vh) scale(.8)}}@keyframes galaxy{0%{opacity:0;transform:scale(.1) rotate(-45deg)}35%{opacity:1;transform:scale(1.5) rotate(0)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(2)}}@media(prefers-reduced-motion:reduce){.giftburst,.premium{animation:none}}[hidden]{display:none!important}#entry{text-align:center;margin:10vh auto;max-width:420px}#entry input{box-sizing:border-box;width:95%}#entry button{background:#ffd477;color:#24143f;font-weight:bold}body{background-image:radial-gradient(circle at 12% 15%,#ffe4a8 1px,transparent 2px),radial-gradient(circle at 80% 40%,#fff 1px,transparent 2px),radial-gradient(ellipse at top,#40266e,#100b24);background-size:113px 137px,173px 191px,100% 100%}body{max-width:960px;padding:24px 18px}h1{font-size:clamp(36px,7vw,64px);letter-spacing:-2px;margin:12px 0}section{background:linear-gradient(135deg,#30234f,#1b1535);box-shadow:0 12px 35px #0004}button{transition:transform .15s,background .15s}button:hover{background:#51377d;transform:translateY(-2px)}.hero{padding:30px;border:1px solid #9b78d6;border-radius:24px;background:linear-gradient(120deg,#43246b,#211634);margin:20px 0}.hero p{color:#ddd0f5}.eyebrow{font-size:12px;letter-spacing:3px;color:#ffd477}.notice{font-size:13px;color:#d5c6ef}#wallet{font-size:20px;line-height:1.7}*{box-sizing:border-box}body{max-width:1000px;padding:20px 16px 100px}body>h1{font-size:30px}.hero{min-height:220px;background:radial-gradient(ellipse at 85% 20%,#a66bde88,transparent 60%),linear-gradient(120deg,#38236a,#17122c)}.hero h2{font-size:clamp(28px,5vw,44px)}.quick,.walletgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.quick button{margin:0;min-height:90px;font-weight:bold}.quick small,.walletgrid small{display:block;color:#c8b6e8;font-size:12px}.walletgrid div{background:#140f29;padding:14px 5px;border-radius:14px;text-align:center}.walletgrid strong{display:block;color:#ffd477;font-size:clamp(16px,4vw,25px)}.roomcards,.giftgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}.roomcards button,.giftgrid button{min-height:90px;margin:0;background:linear-gradient(140deg,#68409b,#292044)}.bottomnav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;background:#17112bf5;border-top:1px solid #674b94;padding:8px;z-index:5}.bottomnav a{flex:1;max-width:150px;text-align:center;color:white;text-decoration:none;font-size:12px;padding:8px}.bottomnav b{display:block;font-size:22px;color:#ffd477}#entry{margin:24px auto}#status{position:sticky;bottom:78px;background:#21163e;padding:10px;border-radius:10px}#status:empty{display:none}
-button:disabled{opacity:.55;cursor:not-allowed;transform:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ffd477;outline-offset:3px}
-#entry label{display:block;text-align:left;margin:10px 12px 0;color:#e2d8f6;font-size:13px}
-#entry button{min-height:44px}#google{width:95%;margin:12px 0}.separator{margin:16px;color:#c8b6e8;font-size:13px}
-.quick a{display:flex;flex-direction:column;justify-content:center;text-align:center;text-decoration:none;color:#fff;background:#30204f;border:1px solid #a78bdb;border-radius:12px;padding:10px;font-weight:bold}
-.gift-card{background:#30204f;border:1px solid #8057b4;border-radius:14px;padding:14px}.gift-card small{display:block;color:#d5c6ef;margin-top:6px}
-#entry input{margin-top:6px}.walletgrid strong{overflow-wrap:anywhere}#entry p[role=status]{min-height:2.5em}
-@media(max-width:430px){body{padding-inline:10px}section{padding:14px}.hero{padding:20px}.walletgrid{gap:5px}.walletgrid strong{font-size:17px}}
-</style></head>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; connect-src https://xaxwrdfpxwhbrbajpjyj.supabase.co wss://xaxwrdfpxwhbrbajpjyj.supabase.co; img-src 'self' data:; media-src 'self' blob: https://xaxwrdfpxwhbrbajpjyj.supabase.co; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Star Glow | Beta v0.3</title>
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<h1>✦ Star Glow</h1>
-<p>Beta 0.3 Preview · Your Universe, Your Shine</p>
-<div class="hero"><div class="eyebrow">STAR GLOW · BETA 0.3</div><h2>Find your people. Shine together.</h2><p>Discover the Star Glow universe — rooms, gifts and your own star identity.</p><p class="notice">Real accounts and secure server wallet. Voice rooms and gift animations remain local previews.</p></div>
-<section id="entry"><h2>Enter Your Galaxy</h2><p>Sign in to your Star Glow account.</p>
-  <button type="button" id="google" disabled>Continue with Google</button>
-  <div class="separator">or use email</div>
-  <form id="auth-form">
-    <label for="email">Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
-    <label for="password">Password</label><input id="password" type="password" required autocomplete="current-password" placeholder="Your password">
-    <button id="login" type="submit" disabled>Sign in</button><button id="signup" type="button" disabled>Create account</button>
-  </form>
-  <p id="auth-status" class="notice" role="status" aria-live="polite">Connecting to secure sign-in…</p>
-  <button id="retry-logout" type="button" hidden>Retry sign-out</button>
-  <noscript>JavaScript is required for secure sign-in.</noscript>
+<header class="sitehead"><h1>✦ Star Glow</h1><span class="version">Beta v0.3</span></header>
+<div class="hero" id="hero"><span class="pill">STAR GLOW COMMUNITY</span><h2>Find your people.<br>Shine together.</h2><p>Your universe, your shine.</p></div>
+<section id="entry">
+<h2>Enter your galaxy</h2>
+<button type="button" id="google" class="primary" disabled>Continue with Google</button>
+<div class="separator">or use email</div>
+<form id="auth-form">
+<label for="email">Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+<label for="password">Password</label><input id="password" type="password" required autocomplete="current-password" placeholder="Your password">
+<div class="auth-actions"><button id="login" class="primary" type="submit" disabled>Sign in</button><button id="signup" type="button" disabled>Create account</button></div>
+</form>
+<button id="forgot" type="button" class="quiet" disabled>Forgot password?</button>
+<p id="auth-status" class="status" role="status" aria-live="polite">Connecting to secure sign-in…</p>
+<button id="retry-logout" type="button" hidden>Retry sign-out</button>
+<noscript>JavaScript is required for secure sign-in.</noscript>
 </section>
+<section id="recovery" hidden><h2>Set a new password</h2><form id="recovery-form"><label for="new-password">New password (at least 8 characters)</label><input id="new-password" type="password" minlength="8" required autocomplete="new-password"><button type="submit" class="primary" id="reset-password">Update password</button></form><p id="recovery-status" class="status" role="status"></p><button id="cancel-reset">Cancel and sign out</button></section>
 <main id="app" hidden>
-  <section id="home"><div class="eyebrow">YOUR GALAXY</div><h2>Discover</h2><div class="quick"><button id="tasks">✦ Tasks<small>Coming to beta</small></button><a href="#social">♧ Friends<small>Social preview</small></a><a href="#store">♛ Store<small>Explore gifts</small></a></div></section>
-  <section id="profile"><h2>My Profile</h2><p id="welcome"></p><p id="user-number" class="notice"></p><button id="logout">Sign out</button></section>
-  <section id="walletpanel"><h2>My Wallet</h2>
-    <div id="wallet" class="walletgrid">
-      <div><strong id="balance-gold">—</strong><small>Gold Coins</small></div>
-      <div><strong id="balance-stars">—</strong><small>Star Coins</small></div>
-      <div><strong id="balance-charms">—</strong><small>Charms</small></div>
-    </div><p id="wallet-status" class="notice" role="status" aria-live="polite"></p><button id="refresh-wallet">Refresh wallet</button>
-    <p class="notice">5 Star Coins = 1 Charm · 500 Gold Coins = 1 Charm. Displayed balances come from the server, not a local calculation.</p>
+  <section id="profile">
+    <div class="profile-row"><div id="avatar-letter" class="avatar">✦</div><img id="avatar-photo" class="avatar" alt="Profile picture" hidden><div><h2 id="welcome">My profile</h2><p id="user-number" class="notice"></p><p id="account-email" class="notice"></p></div></div>
+    <form id="profile-form" class="profile-form" hidden><label for="nickname">Nickname</label><input id="nickname" required maxlength="80" autocomplete="nickname"><label for="avatar-file">Profile photo (JPEG, PNG or WebP)</label><input id="avatar-file" type="file" accept="image/jpeg,image/png,image/webp"><button type="submit" id="save-profile" class="primary">Save profile</button><button id="remove-avatar" type="button" class="quiet">Remove photo</button></form>
+    <p id="profile-status" class="status" role="status"></p><button id="logout" class="quiet">Sign out</button>
   </section>
-  <section id="rooms"><h2>Star Arena</h2><div class="roomcards"><button data-room="Voice">Voice Room</button><button data-room="Video">Video Room</button><button data-room="Auction">Auction Room</button></div><div id="room"></div></section>
-  <section id="store"><h2>Shooting Star Gifts</h2><p id="gift-status" class="notice" role="status"></p><div class="giftgrid" id="giftcatalog"></div><button id="gift-preview">🌌 Preview gift animation</button><h3>My Gift History</h3><ul id="gifthistory"></ul><div id="giftfx" aria-hidden="true"></div></section>
-  <section id="social"><h2>My Circle</h2><p>Friends, BFF, couples and families — social preview.</p></section>
-  <p id="status" role="status"></p>
-  <nav class="bottomnav"><a href="#home"><b>⌂</b>Home</a><a href="#rooms"><b>◉</b>Rooms</a><a href="#store"><b>♛</b>Gifts</a><a href="#profile"><b>♧</b>Profile</a></nav>
+  <section id="beta-lock" hidden><h2>Beta access is restricted</h2><p id="beta-lock-message" class="notice"></p><button id="retry-beta">Check access again</button></section>
+  <div id="economy" class="layout" hidden>
+    <section id="walletpanel" class="full"><h2>My wallet</h2><div class="walletgrid"><div><strong id="balance-stars">—</strong><small>Star Coins</small></div><div><strong id="balance-gold">—</strong><small>Gold Coins</small></div><div><strong id="balance-charms">—</strong><small>Charms</small></div></div><p id="wallet-status" class="status" role="status"></p><button id="refresh-wallet" class="quiet">Refresh</button><p class="notice">5 Star Coins = 1 Charm · 500 Gold Coins = 1 Charm. No automatic currency conversion.</p></section>
+    <section id="daily" class="full"><h2>Daily reward</h2><p><strong>50 Gold Coins</strong></p><p class="notice">Resets at midnight IST.</p><p id="daily-status" role="status"></p><button id="daily-claim" class="primary" disabled>Claim reward</button></section>
+    <section id="store" class="full"><h2>Shooting Star Gifts</h2><p class="notice">Enter a Star Glow ID to find an authorized beta recipient.</p><form id="recipient-form" class="recipient-row"><input id="recipient-number" required inputmode="numeric" placeholder="SG-1234" aria-label="Recipient Star Glow ID"><button type="submit" id="find-recipient">Find recipient</button></form><p id="recipient-status" class="status" role="status"></p><div id="giftcatalog" class="giftgrid"></div><p id="gift-status" class="status" role="status"></p></section>
+    <section id="wall"><h2>Gift wall</h2><ul id="giftwall" class="data-list"></ul></section>
+    <section id="received"><h2>Received gifts</h2><ul id="received-history" class="data-list"></ul></section>
+    <section id="sent"><h2>Sent gifts</h2><ul id="sent-history" class="data-list"></ul></section>
+    <section id="transactions"><h2>Wallet transactions</h2><ul id="ledger" class="data-list"></ul><p class="notice">Latest 100 entries</p></section>
+  </div>
+  <section id="rooms"><h2>Star Arena</h2><p class="notice">Local device previews only. Live rooms are not part of Beta v0.3.</p><div class="roomcards"><button data-room="Voice">Voice Room</button><button data-room="Video">Video Room</button><button data-room="Auction">Auction Room</button></div><div id="room"></div></section>
+  <section id="social"><h2>My circle</h2><p class="notice">Friends, BFF, couples and families are planned for later releases.</p></section>
+  <nav class="bottomnav" aria-label="Main navigation"><a href="#profile"><b>♧</b>Profile</a><a href="#walletpanel"><b>✦</b>Wallet</a><a href="#daily"><b>☆</b>Tasks</a><a href="#store"><b>♛</b>Gifts</a><a href="#rooms"><b>◉</b>Rooms</a></nav>
 </main>
-
+<dialog id="confirm-gift"><h2>Confirm gift</h2><p id="confirm-text"></p><p id="confirm-status" class="status" role="status"></p><button id="send-confirmed" class="primary">Send gift</button><button id="cancel-gift" class="quiet">Cancel</button></dialog>
+<dialog id="player" aria-label="Gift animation"><div id="player-header"><strong id="player-name"></strong><span id="player-people"></span></div><video id="gift-video" playsinline preload="auto" controls muted></video><p id="player-status" class="status" role="status"></p><div id="player-controls"><button id="player-mute">Unmute</button><button id="player-fullscreen">Fullscreen</button><button id="player-replay">Replay</button><button id="player-close" class="quiet">Close</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
-<script>(() => {
-  'use strict';
-  const el = id => document.getElementById(id);
-  const msg = (id, text) => { el(id).textContent = text; };
-  const number = value => {
-    if (typeof value === 'string' && /^\d+$/.test(value)) return BigInt(value).toLocaleString('en-IN');
-    return Number.isSafeInteger(value) && value >= 0 ? value.toLocaleString('en-IN') : '—';
-  };
-  const callbackURL = new URL('/', location.origin).href;
-  const query = new URLSearchParams(location.search);
-  const fragment = new URLSearchParams(location.hash.slice(1));
-  const callbackError = query.has('error') || fragment.has('error');
-  const callbackCode = query.has('code');
-  const SUPABASE_URL = 'https://xaxwrdfpxwhbrbajpjyj.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_Eak3Hnm4w9_TDFezIA9u6g_uIVm5nEa';
-  let generation = 0, activeUser = null, stream = null, roomGeneration = 0;
-  let busy = false, signingOut = false, signOutFailed = false, authReady = false;
-  const authButtons = ['google', 'login', 'signup'].map(el);
-  function setBusy(value) {
-    busy = value;
-    authButtons.forEach(button => { button.disabled = value || !authReady; });
-  }
-  function clearWallet() {
-    ['balance-stars', 'balance-gold', 'balance-charms'].forEach(id => msg(id, '—'));
-  }
-  function stopRoom() {
-    roomGeneration++;
-    if (stream) stream.getTracks().forEach(track => track.stop());
-    stream = null;
-    el('room').replaceChildren();
-  }
-  function hideAccount() {
-    activeUser = null;
-    el('app').hidden = true;
-    el('entry').hidden = false;
-    clearWallet();
-    msg('welcome', '');
-    msg('user-number', '');
-    msg('wallet-status', '');
-    el('giftcatalog').replaceChildren();
-    el('gifthistory').replaceChildren();
-    el('giftfx').replaceChildren();
-    msg('gift-status', '');
-    msg('status', '');
-    stopRoom();
-  }
-  function showCallbackError() {
-    if (callbackError || callbackCode) {
-      msg('auth-status', 'Sign-in could not be completed. Check that this exact preview URL is allowed in Supabase Auth, then try again.');
-      history.replaceState(null, '', location.pathname);
-    } else if (!signOutFailed) msg('auth-status', 'Sign in to access your Star Glow account.');
-  }
-  function renderCatalog(gifts) {
-    const container = el('giftcatalog');
-    container.replaceChildren();
-    if (!gifts.length) { msg('gift-status', 'No approved gifts are available yet.'); return; }
-    msg('gift-status', 'Live approved catalog · Sending is not enabled in this preview.');
-    for (const gift of gifts) {
-      const card = document.createElement('div');
-      card.className = 'gift-card';
-      const title = document.createElement('strong'), price = document.createElement('small');
-      title.textContent = gift.name;
-      price.textContent = number(gift.coin_price) + (gift.currency === 'stars' ? ' Star Coins' : ' Gold Coins');
-      card.append(title, price);
-      container.append(card);
-    }
-  }
-  function renderHistory(rows, userId) {
-    const historyList = el('gifthistory');
-    historyList.replaceChildren();
-    if (!rows.length) {
-      const li = document.createElement('li');
-      li.textContent = 'No gift transactions yet.';
-      historyList.append(li);
-    }
-    for (const row of rows) {
-      const li = document.createElement('li');
-      const currency = row.currency === 'stars' ? 'Star Coins' : 'Gold Coins';
-      const sent = row.sender_id === userId;
-      const received = row.recipient_id === userId;
-      const amounts = [];
-      if (sent) amounts.push('Sent ' + number(row.coins_spent) + ' ' + currency);
-      if (received) amounts.push('Received ' + number(row.coins_rewarded) + ' ' + currency);
-      li.textContent = amounts.join(' · ') + ' · ' + new Date(row.created_at).toLocaleString();
-      historyList.append(li);
-    }
-  }
-  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
-    msg('auth-status', 'Could not load the secure sign-in library. Check your connection and refresh.');
-    return;
-  }
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-    auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storageKey: 'star-glow-beta-v03-auth' }
-  });
-  async function loadAccount(user, ticket) {
-    const current = () => ticket === generation && activeUser === user.id;
-    el('refresh-wallet').disabled = true;
-    clearWallet();
-    msg('wallet-status', 'Loading your secure wallet…');
-    msg('gift-status', 'Loading approved gifts…');
-    try {
-      const [profile, wallet, gifts, transactions] = await Promise.all([
-        db.from('profiles').select('user_number,display_name').eq('id', user.id).maybeSingle(),
-        db.from('wallets').select('stars,gold_coins,charms').eq('user_id', user.id).maybeSingle(),
-        db.from('gift_catalog').select('id,name,coin_price,currency').eq('active', true).order('coin_price').limit(100),
-        db.from('gift_transactions').select('sender_id,recipient_id,coins_spent,coins_rewarded,currency,created_at')
-          .or('sender_id.eq.' + user.id + ',recipient_id.eq.' + user.id).order('created_at', { ascending: false }).limit(20)
-      ]);
-      if (!current()) return;
-      if (profile.error || !profile.data) {
-        msg('welcome', 'Profile unavailable');
-        msg('user-number', 'Your server profile has not loaded. Refresh wallet to retry.');
-      } else {
-        msg('welcome', 'Welcome, ' + (profile.data.display_name || 'Star') + ' ✦');
-        msg('user-number', 'Star Glow ID: SG-' + profile.data.user_number);
-      }
-      if (wallet.error || !wallet.data) {
-        msg('wallet-status', 'Wallet unavailable. No demo balance is shown. Try refreshing.');
-      } else {
-        msg('balance-stars', number(wallet.data.stars));
-        msg('balance-gold', number(wallet.data.gold_coins));
-        msg('balance-charms', number(wallet.data.charms));
-        msg('wallet-status', 'Synced from your Supabase wallet.');
-      }
-      if (gifts.error) msg('gift-status', 'Gift catalog unavailable. Refresh wallet to retry.');
-      else renderCatalog(gifts.data || []);
-      if (transactions.error) {
-        el('gifthistory').replaceChildren();
-        const li = document.createElement('li');
-        li.textContent = 'Gift history unavailable.';
-        el('gifthistory').append(li);
-      } else renderHistory(transactions.data || [], user.id);
-    } catch {
-      if (current()) msg('wallet-status', 'Could not reach the server. Refresh wallet to retry.');
-    } finally {
-      if (current()) el('refresh-wallet').disabled = false;
-    }
-  }
-  async function syncSession(session, ticket) {
-    if (ticket !== generation || signingOut) return;
-    if (!session) {
-      hideAccount();
-      authReady = true;
-      setBusy(false);
-      showCallbackError();
-      return;
-    }
-    // Verify the session identity with Auth before rendering protected data.
-    if (activeUser !== session.user?.id) hideAccount();
-    msg('auth-status', 'Verifying your account…');
-    try {
-      const { data, error } = await db.auth.getUser();
-      if (ticket !== generation || signingOut) return;
-      if (error || !data.user || data.user.id !== session.user.id || !data.user.email_confirmed_at) {
-        hideAccount();
-        msg('auth-status', 'Your session could not be verified. Sign in after confirming your email.');
-        authReady = true; setBusy(false);
-        return;
-      }
-      activeUser = data.user.id;
-      el('entry').hidden = true;
-      el('app').hidden = false;
-      el('password').value = '';
-      el('logout').disabled = false;
-      msg('welcome', 'Loading your profile…');
-      msg('auth-status', '');
-      // If the SDK left a callback parameter, redact it after successful verification.
-      if (callbackCode || callbackError) history.replaceState(null, '', location.pathname);
-      authReady = true; setBusy(false);
-      await loadAccount(data.user, ticket);
-    } catch {
-      if (ticket !== generation || signingOut) return;
-      hideAccount(); authReady = true; setBusy(false);
-      msg('auth-status', 'Verification failed. Check your connection and try again.');
-    }
-  }
-  function queueSession(session) {
-    const ticket = ++generation;
-    if (!session || activeUser !== session.user?.id) hideAccount();
-    // Do not await an Auth or database call from inside onAuthStateChange.
-    setTimeout(() => syncSession(session, ticket), 0);
-  }
-  db.auth.onAuthStateChange((_event, session) => {
-    if (!signingOut) queueSession(session);
-  });
-  async function authAction(action) {
-    if (busy || !authReady) return;
-    setBusy(true);
-    signOutFailed = false;
-    msg('auth-status', 'Connecting securely…');
-    try {
-      if (action === 'google') {
-        const { data, error } = await db.auth.signInWithOAuth({
-          provider: 'google', options: { redirectTo: callbackURL, skipBrowserRedirect: true }
-        });
-        if (error || !data.url) throw error || Error('No authorization URL');
-        location.assign(data.url);
-        return;
-      }
-      if (!el('auth-form').reportValidity()) { setBusy(false); return; }
-      const email = el('email').value.trim(), password = el('password').value;
-      if (action === 'signup' && password.length < 8) {
-        msg('auth-status', 'Choose a password with at least 8 characters.');
-        setBusy(false); return;
-      }
-      const result = action === 'signup'
-        ? await db.auth.signUp({ email, password, options: { emailRedirectTo: callbackURL } })
-        : await db.auth.signInWithPassword({ email, password });
-      if (result.error) throw result.error;
-      el('password').value = '';
-      if (result.data.session) queueSession(result.data.session);
-      else msg('auth-status', 'Check your email for a confirmation link before signing in.');
-    } catch (error) {
-      if (action === 'login') msg('auth-status', 'Sign-in failed. Check your email, password and confirmation status.');
-      else if (action === 'signup') msg('auth-status', 'Sign-up could not be completed. Check your email and password, or try again later.');
-      else msg('auth-status', 'Google sign-in could not be started. Try again or check the preview redirect settings.');
-    } finally { setBusy(false); }
-  }
-  el('google').addEventListener('click', () => authAction('google'));
-  el('auth-form').addEventListener('submit', event => { event.preventDefault(); authAction('login'); });
-  el('signup').addEventListener('click', () => authAction('signup'));
-  el('logout').addEventListener('click', async () => {
-    if (signingOut) return;
-    signingOut = true;
-    signOutFailed = false;
-    ++generation;
-    hideAccount(); setBusy(true);
-    msg('auth-status', 'Signing out…');
-    try {
-      const { error } = await db.auth.signOut({ scope: 'local' });
-      if (error) throw error;
-      msg('auth-status', 'Signed out. Your wallet is hidden.');
-    } catch {
-      signOutFailed = true;
-      msg('auth-status', 'Sign-out could not be confirmed. Please retry using the button below.');
-      el('retry-logout').hidden = false;
-    } finally {
-      signingOut = false;
-      el('retry-logout').hidden = !signOutFailed;
-      setBusy(signOutFailed);
-    }
-  });
-  el('retry-logout').addEventListener('click', () => el('logout').click());
-  el('refresh-wallet').addEventListener('click', async () => {
-    if (!activeUser) return;
-    const ticket = ++generation;
-    clearWallet();
-    msg('wallet-status', 'Verifying session…');
-    const { data, error } = await db.auth.getSession();
-    if (ticket !== generation) return;
-    if (error || !data.session) { queueSession(null); return; }
-    await syncSession(data.session, ticket);
-  });
-  // Visual previews never change the server wallet or impersonate a real room.
-  document.querySelectorAll('[data-room]').forEach(button => button.addEventListener('click', () => {
-    if (!activeUser) return;
-    stopRoom();
-    const type = button.dataset.room, panel = el('room');
-    const title = document.createElement('h3'), note = document.createElement('p'), leave = document.createElement('button');
-    title.textContent = type + ' Galaxy'; note.textContent = 'Local device preview only — no remote participants or coin spending.';
-    leave.textContent = 'Leave'; leave.addEventListener('click', stopRoom);
-    panel.append(title, note);
-    if (type !== 'Auction') {
-      const video = document.createElement('video'), enable = document.createElement('button');
-      video.autoplay = true; video.muted = true; video.playsInline = true; video.width = 200;
-      enable.textContent = 'Enable device';
-      enable.addEventListener('click', async () => {
-        if (!navigator.mediaDevices || !activeUser) return;
-        const ticket = ++roomGeneration;
-        enable.disabled = true;
-        try {
-          const media = await navigator.mediaDevices.getUserMedia({ audio: true, video: type === 'Video' });
-          if (ticket !== roomGeneration || !activeUser) { media.getTracks().forEach(track => track.stop()); return; }
-          if (stream) stream.getTracks().forEach(track => track.stop());
-          stream = media; video.srcObject = media; note.textContent = 'Your local device is active.';
-        } catch { if (ticket === roomGeneration) note.textContent = 'Device access unavailable.'; }
-        finally { if (ticket === roomGeneration) enable.disabled = false; }
-      });
-      panel.append(video, enable);
-    }
-    panel.append(leave);
-  }));
-  el('gift-preview').addEventListener('click', () => {
-    const fx = document.createElement('span');
-    fx.className = 'giftburst premium'; fx.textContent = '🌌';
-    el('giftfx').replaceChildren(fx); setTimeout(() => fx.remove(), 2500);
-    msg('status', 'Animation preview only. No coins were spent.');
-  });
-  el('tasks').addEventListener('click', () => msg('status', 'Daily tasks are not connected in this beta. Welcome rewards are granted only by the server.'));
-  addEventListener('pagehide', stopRoom);
-})();
-</script>
+<script src="app-config.js"></script><script src="app.js"></script>
 </body></html>
